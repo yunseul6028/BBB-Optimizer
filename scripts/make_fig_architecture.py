@@ -74,7 +74,7 @@ arrow(CX, y, y+26); y += 26
 
 # ① UI
 band(BX, y, BW, 92, "① UI — app.py (Streamlit)")
-box(BX+22, y+32, 420, 46, [("입력 = 화물 단일 경로", ""), ("모달리티 분기 없음", "s")])
+box(BX+22, y+32, 420, 46, [("입력 경로", "")])
 box(BX+476, y+32, 420, 46, [("실시간 이벤트 스트리밍", ""), ("결과 카드 · 과정 기록", "s")])
 ui_bottom = y + 92; y = ui_bottom
 arrow(CX, y, y+26); y += 26
@@ -91,8 +91,8 @@ band(BX, y, BW, 164, "③ 채점 — 엔진 6종 · 전부 결정론")
 COLW, COLG = 288, 16
 cols = [BX+22, BX+22+COLW+COLG, BX+22+2*(COLW+COLG)]
 eng = [("ToxinPred3", "조성 필터", "det"), ("개발성", "liability · 응집", "det"),
-       ("ProtParam", "불안정성", "det"), ("off-target", "전하 · GRAVY", "det"),
-       ("BLOSUM62", "부모 유사도", "det"),
+       ("ProtParam", "불안정성", "det"), ("비특이 위험도", "전하 · GRAVY", "det"),
+       ("BLOSUM62", "수용체 유사도", "det"),
        ("deepB3P · BBB 투과", "보고치 — 순위에 들어가지 않는다", "rep")]
 for i, (t, sub, kind) in enumerate(eng):
     bx, by = cols[i % 3], y + 32 + (i // 3) * 64
@@ -103,7 +103,7 @@ arrow(CX, y, y+26, "채점 결과"); y += 26
 # ④ 심사
 band(BX, y, BW, 228, "④ 심사 — LLM 판정을 결정론이 덮는다")
 box(BX+230, y+32, 480, 46,
-    [("Critic · 별도 컨텍스트", "h"), ("APPROVE / WITH_LIMITS / REVISE", "s")], "llm", "LLM")
+    [("Critic · 별도 컨텍스트", "h")], "llm", "LLM")
 arrow(CX, y+78, y+100)
 gate_top = y+100
 box(BX+120, y+100, 700, 70,
@@ -111,10 +111,9 @@ box(BX+120, y+100, 700, 70,
      ("tox · inherit · tier_D · cpp_but_rmt", "m"),
      ("evidence_down · dominated_front · ratchet", "m")])
 gate_bottom = y+170
-arrow(CX, y+170, y+192, "재설계 기회 소진")
+arrow(CX, y+170, y+192)
 box(BX+230, y+192, 480, 46,
-    [("복구 — 제출을 러닝 베스트로 교체", "h"),
-     ("CPP · 미등재/등급 D · 지배당함", "s")])
+    [("복구 — 제출을 러닝 베스트로 교체", "h")])
 y += 228
 arrow(CX, y, y+26); y += 26
 
@@ -128,12 +127,11 @@ box(BX+120, y+32, 700, 42,
     [("후보군 필터", "h"), ("비교군(CPP) · 근거 등급 D · 미등재 제외", "s")])
 arrow(CX, y+74, y+92)
 box(BX+120, y+92, 700, 54,
-    [("Pareto 비지배 전선 — 5축 동시", "h"),
-     ("근거 그룹 + liability · 불안정성(40 이진) · off-target · 응집", "s")])
+    [("Pareto 비지배 전선 — 4축 동시", "h"),
+     ("liability · 불안정성(40 이진) · 비특이 위험도 · 응집", "s")])
 arrow(CX, y+146, y+164)
 box(BX+150, y+164, 640, 48,
-    [("최종 — 최상위 근거 그룹의 전선", "h"),
-     ("사전식 순서는 동급 중 하나를 제시할 때만 쓴다", "s")])
+    [("최종 — 최상위 근거 그룹의 전선", "h")])
 y += 212
 arrow(CX, y, y+26); y += 26
 box(CX-150, y, 300, 40, [("최종 후보 + 심사 판정", "h")], "io"); y += 40
